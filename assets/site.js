@@ -42,7 +42,7 @@ var started=Date.now();
  f.addEventListener("submit",function(e){e.preventDefault();
   var bad=[].filter.call(f.querySelectorAll("[required]"),function(el){return !check(el)});
   if(bad.length){bad[0].focus();msg.className="fmsg bad";msg.textContent="Please fix the highlighted fields.";return}
-  var d={};[].forEach.call(new FormData(f).entries(),function(p){d[p[0]]=p[1]});
+  var d={};[].forEach.call(f.elements,function(el){if(el.name&&!el.disabled)d[el.name]=el.value});
   d.site="Pro Site & Septic";d.elapsed_ms=Date.now()-started;d.referrer=document.referrer||"";
   if(!PS.relay){msg.className="fmsg bad";msg.innerHTML='Our form is being set up. Please call <a href="tel:+19808882378">(980) 888-2378</a>.';return}
   btn.disabled=true;btn.textContent="Sending…";msg.className="fmsg";msg.textContent="";
