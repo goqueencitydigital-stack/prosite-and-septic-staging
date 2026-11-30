@@ -1290,3 +1290,22 @@ section#request.dark,.reqsec{background:var(--char)!important}
 .nav .dd a,.nav ul ul a{font-family:"Public Sans",var(--b),sans-serif;font-weight:500;letter-spacing:0;text-transform:none}
 .hdr .hphone,.hdr a[href^="tel:"]{font-family:"Barlow Condensed",var(--h),sans-serif;font-weight:700;letter-spacing:.04em;font-size:1.12rem}
 @media (max-width:980px){.nav a.nl,.nav button.nl{font-size:1.55rem;letter-spacing:.05em;padding:14px 4px}}
+/* v6 mobile hero polish */
+.lead-m,.hero2-proof{display:none}
+.hero2-proof{color:#e9e5da;text-decoration:none;font-size:.92rem;font-weight:600;margin-top:14px;align-items:center;gap:6px;flex-wrap:wrap}
+.hero2-proof .stars{color:#f5b301;letter-spacing:1px}.hero2-proof b{color:#fff}.hero2-proof .dot{color:var(--lime)}
+@media (max-width:900px){
+ .hero2 .lead-d{display:none}.hero2 .lead-m{display:block;-webkit-line-clamp:unset;overflow:visible}
+ .hero2-proof{display:flex}
+ .hero2,.phero{min-height:calc(100svh - var(--hdrh))!important;height:calc(100svh - var(--hdrh))!important}
+ .mbar{background:#141310;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+ .mbar .btn{white-space:nowrap;font-size:.98rem;padding-left:10px;padding-right:10px}
+ .mbar .btn svg{flex:none}
+}
+@media (max-width:900px){.hero2 .btn-row .btn,.phero .btn-row .btn{white-space:nowrap;font-size:.98rem;padding-left:12px;padding-right:12px}.hero2 .btn-row{flex-wrap:nowrap}.hero2 .btn-row .btn{flex:1}}
+html,body{overflow-x:clip}@media (max-width:900px){.pair-grid.wrap{width:auto;max-width:none}.local-copy,.local-side,.local-grid>*{min-width:0}}
+@media (max-width:900px){.hero2 .lead,.phero .lead{display:block;-webkit-line-clamp:unset;overflow:visible}.hero2-media,.phero-media{min-height:18svh}.phero .btn-row{flex-wrap:wrap}.phero .btn-row .btn{flex:1 1 auto;white-space:nowrap}.hero2 .eyebrow{font-size:.72rem;letter-spacing:.14em}}
+@media (max-width:900px){.hero2 .lead.lead-d{display:none!important}}
+@media (max-width:900px){.hero2 .kicker{font-size:.7rem!important;letter-spacing:.12em!important;white-space:nowrap}}
+@media (max-width:360px){.hero2 .btn-row{gap:8px}.hero2 .btn-row .btn{font-size:.88rem;padding-left:8px;padding-right:8px;gap:6px}.hero2-proof{font-size:.78rem}}
+@media (max-width:360px){.hero2 .btn-row .btn svg{display:none}}

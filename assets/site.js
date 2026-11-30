@@ -58,7 +58,7 @@ var started=Date.now();
 /* mobile action bar: hide over forms and footer so it never covers them */
 var bar=document.getElementById("mbar");
 if(bar&&"IntersectionObserver" in window){var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?vis.add(x.target):vis.delete(x.target)});bar.classList.toggle("hide",vis.size>0)},{threshold:0.05});
- [].forEach.call(document.querySelectorAll("form[data-lead-form], .ftr-bot, .hero .btn-row, .phero .btn-row"),function(n){io.observe(n)});}
+ [].forEach.call(document.querySelectorAll("form[data-lead-form], .ftr-bot, .hero .btn-row, .hero2 .btn-row, .phero .btn-row"),function(n){io.observe(n)});}
 
 /* ---- v3: one-screen sections ---- */
 var hdrEl=document.querySelector(".hdr");
