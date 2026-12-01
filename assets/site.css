@@ -1664,3 +1664,28 @@ body{font-size:clamp(17px,1.12vw,18.5px)}
  .intro3-ph img{height:100%;width:100%;object-fit:cover}
 }
 @media (min-width:901px){.hero2{min-height:max(560px,min(calc(100svh - 74px - 70px),820px))!important;padding-bottom:56px}}
+/* fix: stats card no longer overlaps the ticker */
+@media (min-width:901px){
+ .hstats{padding-bottom:clamp(28px,3vw,44px)}
+ .hstats-card{transform:none;margin:-54px 0 0}
+}
+.ticker{position:relative;z-index:5}
+/* fix: heroes are a true split on desktop, copy never crosses into the photo */
+@media (min-width:901px){
+ .hero2-media img,.phero-media img,.hero2-media>picture,.phero-media>picture{left:50%!important;width:50%!important}
+ .hero2-media picture img,.phero-media picture img{left:0!important;width:100%!important}
+ .hero2-media::before,.phero-media::before{background:linear-gradient(90deg,#0f0e0b 0%,#0f0e0b 50%,rgba(15,14,11,.55) 50%,rgba(15,14,11,0) 56%)!important}
+ .hero2-copy,.phero-copy{max-width:calc(50vw - max(var(--pad),calc((100vw - var(--max))/2 + var(--pad))) - clamp(32px,3.4vw,60px))!important}
+ .phero h1{font-size:clamp(2.1rem,min(3.7vw,7.6svh),4.4rem)}
+ .hero2 h1{font-size:clamp(2.3rem,min(3.9vw,7.8svh),4.6rem)}
+}
+/* fix: service cards — fixed photo height, text sits right under it */
+@media (min-width:901px){
+ .svcsec .scards[data-rail] .sc img{flex:0 0 auto!important;height:62%!important;min-height:0!important}
+ .svcsec .scards[data-rail] .sc-bd{flex:1 1 auto;align-content:start;grid-template-columns:minmax(0,1fr) auto;padding:16px 18px 18px}
+ .svcsec .scards[data-rail] .sc-n,.svcsec .scards[data-rail] .sc-t,.svcsec .scards[data-rail] .sc-p{grid-column:1}
+ .svcsec .scards[data-rail] .sc-go{grid-column:2;grid-row:1/span 3;align-self:start;margin-top:2px}
+}
+.sec-head:has(.rail-nav){align-items:flex-end}
+.sec-head:has(.rail-nav)>.btn{margin-left:auto}
+.sec-head>.btn+.rail-nav{margin-left:12px}

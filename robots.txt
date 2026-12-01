@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://prositeandseptic.com/sitemap.xml
+Disallow: /
