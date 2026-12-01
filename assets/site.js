@@ -71,7 +71,7 @@ function runFit(){setAvail();var av=availH();
  fits.forEach(function(el){if(el.classList.contains("open"))return;el.style.maxHeight="";el.classList.remove("clamped");el._btn.hidden=true});
  fits.forEach(function(el){if(el.classList.contains("open"))return;var s=el.closest("section");if(!s)return;if(innerWidth<=760&&el.closest(".pair-grid")){var cap=Math.round(av*0.42);if(el.scrollHeight>cap+40){el._btn.hidden=false;el.style.maxHeight=cap+"px";el.classList.add("clamped")}return}var over=s.offsetHeight-av;if(over>2){el._btn.hidden=false;over=s.offsetHeight-av;var mh=Math.max(120,el.offsetHeight-over-4);el.style.maxHeight=mh+"px";el.classList.add("clamped")}});}
 /* media autofit: shrink photo blocks until each section fits one screen */
-var FM=".st,.scards[data-rail] .sc,.pb a,.pcard .ph,.gal,.ba figure,.crew2-ph,.amap,.fpanel img,.bloglist .ph,.tg-yard";
+var FM=".jstory-media,.st,.scards[data-rail] .sc,.pb a,.pcard .ph,.gal,.ba figure,.crew2-ph,.amap,.fpanel img,.bloglist .ph,.tg-yard";
 var fmEls=[].slice.call(document.querySelectorAll(FM)),bentos=[].slice.call(document.querySelectorAll(".pbento"));
 function fvis(e){return e.offsetParent!==null&&e.getBoundingClientRect().height>0}
 function fitMedia(){var av=availH();fmEls.forEach(function(e){e.style.height="";e.style.maxWidth=""});bentos.forEach(function(b){b.style.gridAutoRows=""});
@@ -128,3 +128,6 @@ if(lb){lb.addEventListener("click",function(e){if(e.target===lb||e.target.tagNam
  function upd(){var y=140,best=hs[0];hs.forEach(function(h){if(h.getBoundingClientRect().top<y)best=h});if(best)set(best.id)}
  window.addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});upd()})();
 [].forEach.call(document.querySelectorAll(".lf-tocm a"),function(a){a.addEventListener("click",function(){var d=a.closest("details");if(d)d.open=false})});
+/* job story stepper */
+[].forEach.call(document.querySelectorAll(".jstory"),function(s){var bs=[].slice.call(s.querySelectorAll(".js-st")),ps=[].slice.call(s.querySelectorAll(".js-ph"));
+ bs.forEach(function(b){b.addEventListener("click",function(){var i=b.getAttribute("data-i");bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});ps.forEach(function(p){p.classList.toggle("on",p.getAttribute("data-i")===i)});if(window.gtag)gtag("event","job_story_step",{step:+i+1})})})});
