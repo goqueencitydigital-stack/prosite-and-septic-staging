@@ -1689,3 +1689,20 @@ body{font-size:clamp(17px,1.12vw,18.5px)}
 .sec-head:has(.rail-nav){align-items:flex-end}
 .sec-head:has(.rail-nav)>.btn{margin-left:auto}
 .sec-head>.btn+.rail-nav{margin-left:12px}
+/* QA 2026-12-01: tables stack into cards on phones */
+@media (max-width:640px){
+ table.stk,.prose table.stk{min-width:0!important;width:100%;border:0}
+ table.stk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.stk tr{display:block;background:#fff;border:1px solid #e2dccd;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+ table.stk td{display:block;border:0!important;padding:3px 0!important}
+ table.stk td::before{content:attr(data-label);display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--olive)}
+ table.stk td:first-child{font-weight:700;font-size:1.02rem}
+ table.stk td:first-child::before{display:none}
+ .tbl{overflow:visible!important}
+ /* readable small text */
+ .kicker,.hero2 .kicker{font-size:.8rem!important}
+ .pb .tag,.pcard .tag{font-size:.8rem}
+ .rv .rv-g{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+ .hero2-proof{min-height:44px}
+}
+@media (max-width:900px){.hstats-card span{font-size:.8rem!important;line-height:1.3}}
